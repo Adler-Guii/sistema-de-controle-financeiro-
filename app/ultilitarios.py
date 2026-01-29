@@ -1,0 +1,36 @@
+from app.categoria import Categoria
+from app.transacao import Transacao
+
+LISTA_CATEGORIAS = []
+LISTA_TRANSACOES = []
+
+# -------------------------
+# CATEGORIA
+# -------------------------
+def criar_categoria(nome):
+    nova_categoria = Categoria(nome=nome)
+    LISTA_CATEGORIAS.append(nova_categoria)
+    return nova_categoria
+
+
+# -------------------------
+# TRANSAÇÃO
+# -------------------------
+def cadastrar_transacao(descricao, valor, categoria):
+    nova_transacao = Transacao(
+        descricao=descricao,
+        valor=valor,
+        categoria=categoria
+    )
+    LISTA_TRANSACOES.append(nova_transacao)
+    return nova_transacao
+
+
+# -------------------------
+# SALDO
+# -------------------------
+def saldo_total():
+    total = 0
+    for t in LISTA_TRANSACOES:
+        total += t.valor
+    return total
